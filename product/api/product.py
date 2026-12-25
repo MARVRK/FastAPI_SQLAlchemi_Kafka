@@ -1,7 +1,5 @@
 from typing import List
-
 from fastapi import APIRouter
-
 from product.dependencies.core import ProductServiceDep
 from product.schemas.requests import ProductCreate, ProductUpdate
 from product.schemas.responses import ProductResponse
