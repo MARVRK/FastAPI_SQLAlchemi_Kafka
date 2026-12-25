@@ -8,4 +8,4 @@ class ProductCreate(BaseModel):
 
 class ProductUpdate(BaseModel):
     product: Annotated[str, Field(max_length=50)]
-    available_amount: int = 0
+    available_amount: int | None = None
