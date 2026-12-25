@@ -1,6 +1,5 @@
 from sqlalchemy import func
 from abc import ABC, abstractmethod
-from cart.error.error import CartError
 from cart.models.cart import Cart, CartDetail
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.dialects.postgresql import insert
@@ -30,9 +29,6 @@ class CartRepository (CartAbstraction):
         SQL Request:
         NOT VALID - NEED TO CHANGE!!!!!!
         '''
-        if not customer_id:
-            raise CartError ("No customer_id provided")
-
         cart_stmt = select (Cart).options(selectinload(Cart.details)).where(Cart.customer_id == customer_id)
         cart = await db.execute (cart_stmt)
         return cart.scalar_one_or_none ()
@@ -43,10 +39,6 @@ class CartRepository (CartAbstraction):
         SQL Request:
         NOT VALID - NEED TO CHANGE!!!!!!
         '''
-
-        if not customer_id:
-            raise CartError ("No customer_id provided")
-
         cart_stmt = delete (Cart).where (Cart.customer_id == customer_id)
         deleted_cart = await db.execute (cart_stmt)
         return deleted_cart.rowcount > 0
@@ -56,9 +48,6 @@ class CartRepository (CartAbstraction):
         SQL Request:
         NOT VALID - NEED TO CHANGE!!!!!!
         '''
-
-        if not customer_id:
-            raise CartError ("No customer_id provided")
 
         #updating/creating a new Сart
         cart_stmt = insert (Cart).values (customer_id = customer_id, updated_at = func.now())
