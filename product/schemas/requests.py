@@ -1,10 +1,11 @@
-from pydantic import BaseModel
+from typing import Annotated
+from pydantic import BaseModel, Field
 
 class ProductCreate(BaseModel):
-    product: str
+    product: Annotated[str, Field(min_length=3)]
     available_amount: int = 0
 
 
 class ProductUpdate(BaseModel):
-    product: str | None = None
-    available_amount: int | None = None
+    product: Annotated[str, Field(max_length=50)]
+    available_amount: int = 0
