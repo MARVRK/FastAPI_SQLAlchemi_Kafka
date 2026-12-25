@@ -28,7 +28,7 @@ class OrderService:
         if missing_ids:
             raise ProductNotFound(missing_products=sorted(missing_ids))
 
-        placed_order = PlacedOrder(order_number=uuid4(), status=OrderStatus.CREATED, items=tuple(
+        placed_order = PlacedOrder(order_number=uuid4(), status=OrderStatus.CREATED, order_items=tuple(
             ProductsFromOrder(product_id=p.product_id, quantity=p.quantity, price_at_time=prices_of_products[p.product_id]) for p in cart_products))
 
         await self.repo.create_order(user_id=user_id, new_order=placed_order, db=self.db)

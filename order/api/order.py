@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-router = APIRouter(prefix="/order")
+router = APIRouter(prefix="/orders")
 
 @router.get("/")
 async def check_health_order():

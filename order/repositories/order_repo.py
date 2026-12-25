@@ -53,7 +53,7 @@ class OrderRepository (OrderAbstraction):
         order_id = executed_order.scalar_one()
 
         order_items = [{"order_id":order_id, "product_id": item.product_id,
-                       "quantity": item.quantity,"price_at_time":item.price_at_time} for item in new_order.items]
+                       "quantity": item.quantity,"price_at_time":item.price_at_time} for item in new_order.order_items]
 
         items_in_new_order = insert(ProductsInOrder).values(order_items)
 
@@ -74,7 +74,7 @@ class OrderRepository (OrderAbstraction):
 
         return PlacedOrder(order_number=order_number,
                            status=fetched_order.status,
-                           items=products_from_order)
+                           order_items=products_from_order)
 
     async def cancel_order(self, user_id: int, order_number: UUID, db: AsyncSession) -> PlacedOrder | None :
         update_stmt = (update(Order).where(Order.order_number==order_number)
@@ -90,7 +90,8 @@ class OrderRepository (OrderAbstraction):
 
         products_from_order = await  self._fetch_items_from_order(order_id=order_id, db=db)
 
-        return PlacedOrder(order_number=order_number,status=OrderStatus.CANCELLED,items=products_from_order)
+        return PlacedOrder(order_number=order_number, status=OrderStatus.CANCELLED,
+                           order_items=products_from_order)
 
     async def get_orders(self, user_id: int, db: AsyncSession) -> list[PlacedOrder] :
         order_stmt = (select(Order.id, Order.status, Order.order_number).
@@ -123,10 +124,10 @@ class OrderRepository (OrderAbstraction):
 
         assembled_orders = [PlacedOrder(status=row.status,
                                         order_number=row.order_number,
-                                        items=tuple(items_by_order_id[row.id])) for row in fetched_orders]
+                                        order_items=tuple(items_by_order_id[row.id])) for row in fetched_orders]
         return assembled_orders
 
-            
+
 
 
 

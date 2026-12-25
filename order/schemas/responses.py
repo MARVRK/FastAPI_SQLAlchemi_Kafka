@@ -1,6 +1,7 @@
 from decimal import Decimal
 from collections.abc import Iterator
 from uuid import UUID
+from order.domain.enums import OrderStatus
 
 from pydantic import BaseModel, ConfigDict, computed_field
 
@@ -13,7 +14,7 @@ class Item (BaseModel):
 
 class OrderResponse (BaseModel):
     order_number: UUID
-    status: str
+    status: OrderStatus
     order_items: list[Item]
 
     model_config = ConfigDict (from_attributes=True)

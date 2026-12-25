@@ -16,7 +16,7 @@ class PlacedOrder:
 
     order_number: UUID
     status: OrderStatus
-    items: tuple[ProductsFromOrder,...]
+    order_items: tuple[ProductsFromOrder,...]
 
 @dataclass(frozen=True)
 class CartItem:
