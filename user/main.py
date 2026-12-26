@@ -38,7 +38,7 @@ async def handler_auth_error(request: Request, exc: AuthError):
     return JSONResponse(status_code=401, content={"status": "error", "code": exc.code, "message": exc.message})
 
 @app.exception_handler(UserIsNotActive)
-async def handler_auth_error(request: Request, exc: UserIsNotActive):
+async def handler_is_valid_error(request: Request, exc: UserIsNotActive):
     logger.info("Auth_error code: {code}, method: {method}, path: {path}",
                 code=exc.code, method=request.method, path=request.url.path)
     return JSONResponse(status_code=403, content={"status": "error", "code": exc.code, "message": exc.message})
