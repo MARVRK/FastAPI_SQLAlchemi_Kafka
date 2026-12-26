@@ -6,7 +6,7 @@ from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from loguru import logger
 
 logger.remove()
-logger.add(sys.stderr, backtrace=True, enqueue=True)
+logger.add(sys.stderr, backtrace=True, enqueue=True, diagnose=False)
 app = FastAPI()
 app.include_router(router=cart_router)
 

@@ -7,7 +7,7 @@ from product.error.error import ProductNotFound
 from loguru import logger
 
 logger.remove()
-logger.add(sys.stderr, backtrace=True, enqueue=True)
+logger.add(sys.stderr, backtrace=True, enqueue=True, diagnose=False)
 app = FastAPI()
 app.include_router(router=product_router)
 
