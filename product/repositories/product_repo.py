@@ -7,7 +7,6 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from product.models.product import Product
 
-
 class ProductAbstraction(ABC):
     @abstractmethod
     async def get_product(self, product_id: int, db: AsyncSession) -> Product | None:
@@ -29,7 +28,6 @@ class ProductAbstraction(ABC):
     async def delete_product(self, product_id: int, db: AsyncSession) -> int:
         pass
 
-
 class ProductRepository(ProductAbstraction):
     async def get_product(self, product_id: int, db: AsyncSession) -> Product | None:
         result = await db.execute(select(Product).where(Product.id == product_id))
@@ -40,21 +38,13 @@ class ProductRepository(ProductAbstraction):
         return list(result.scalars().all())
 
     async def create_product(self, product: Product, db: AsyncSession) -> Product:
-        stmt = (
-            insert(Product)
-            .values(product=product.product, available_amount=product.available_amount)
-            .returning(Product)
-        )
+        stmt = (insert(Product).values(name=product.name, available_amount=product.available_amount,
+                                       current_price=product.current_price).returning(Product))
         result = await db.execute(stmt)
         return result.scalar_one()
 
     async def update_product(self, product_id: int, data: dict, db: AsyncSession) -> Product | None:
-        stmt = (
-            update(Product)
-            .where(Product.id == product_id)
-            .values(**data)
-            .returning(Product)
-        )
+        stmt = (update(Product).where(Product.id == product_id).values(**data).returning(Product))
         result = await db.execute(stmt)
         return result.scalar_one_or_none()
 
