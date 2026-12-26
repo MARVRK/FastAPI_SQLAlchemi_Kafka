@@ -22,7 +22,9 @@ class ProductService:
         return [ProductResponse.model_validate(p) for p in products]
 
     async def create_product(self, data: ProductCreate) -> ProductResponse:
-        product = Product(product=data.product, available_amount=data.available_amount)
+        product = Product(name=data.name,
+                          available_amount=data.available_amount,
+                          current_price=data.current_price )
         created = await self.repo.create_product(product, self.db)
         await self.db.commit()
         return ProductResponse.model_validate(created)
