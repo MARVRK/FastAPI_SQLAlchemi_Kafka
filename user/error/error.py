@@ -1,19 +1,47 @@
-class UserError(Exception):
-    def __init__(self, message: str, original_exception=None):
-        self.message = message
-        self.original_exception = original_exception
-        super().__init__(message)
+class UserNotFound(Exception):
+    code = "USER_NOT_FOUND"
 
-    def __str__(self):
-        if self.original_exception:
-            return f"(USER_ERROR: {self.message}) caused by {self.original_exception}"
-        return f"(USER_ERROR: {self.message})"
+    def __init__(self):
+        self.message = "User not found"
+        super().__init__(self.message)
+
+
+class NoFieldsToUpdate(Exception):
+    code = "NO_FIELDS_TO_UPDATE"
+
+    def __init__(self):
+        self.message = "Request has no fields to update"
+        super().__init__(self.message)
+
+
+class UserIsNotActive(Exception):
+    code = "USER_ACCESS_BLOCKED"
+    def __init__(self):
+        self.message ="User rights were revoked"
+        super().__init__(self.message)
 
 
 class AuthError(Exception):
-    def __init__(self, message: str):
-        self.message = message
-        super().__init__(message)
+    """Base for all 401 errors raised by the service. Raise a subclass, not this one."""
 
-    def __str__(self):
-        return self.message
+    code = "AUTH_ERROR"
+    message = "Authentication failed"
+
+    def __init__(self):
+        super().__init__(self.message)
+
+
+class InvalidCredentials(AuthError):
+    code = "INVALID_CREDENTIALS"
+    message = "Invalid email or password"
+
+
+class InvalidRefreshToken(AuthError):
+    code = "INVALID_REFRESH_TOKEN"
+    message = "Invalid or revoked refresh token"
+
+
+class RefreshTokenExpired(AuthError):
+    code = "REFRESH_TOKEN_EXPIRED"
+    message = "Refresh token expired"
+
