@@ -13,6 +13,6 @@ dependencies = [
     "loguru>=0.8.0",
     "pydantic>=2.12.5",
     "pydantic-settings>=2.13.1",
-    "sqlalchemy>=2.0.47",
+    "sqlalchemy[asyncio]>=2.0.47",
     "uvicorn>=0.41.0",
 ]
