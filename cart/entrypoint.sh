@@ -6,7 +6,7 @@ echo "Waiting for DB CART..."
 # подключаемся в базу (стучимся)
 until pg_isready -h "$POSTGRES_CART_HOST" \
                  -p "$POSTGRES_CART_PORT" \
-                 -U "$POSTGRES_CART_CART"; do
+                 -U "$POSTGRES_USER_CART"; do
     echo "Postgres_CART not ready, sleeping..."
     sleep 1
 done
