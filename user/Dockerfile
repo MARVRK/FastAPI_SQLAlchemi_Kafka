@@ -25,6 +25,7 @@ RUN python -m pip install --upgrade pip && \
 COPY . .
 
 ENV PYTHONUNBUFFERED=1
+ENV PYTHONPATH="/"
 
 # копируем энтрипонт и даем ему права на установку
 COPY entrypoint.sh /entrypoint.sh

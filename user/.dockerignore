@@ -1,0 +1,3 @@
+.venv
+pg_users
+**/__pycache__
