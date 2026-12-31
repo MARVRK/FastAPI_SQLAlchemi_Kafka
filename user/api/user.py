@@ -1,7 +1,6 @@
 from fastapi import APIRouter
-
 from user.dependencies.core import UserServiceDep, CurrentUserDep
-from user.schemas.requests import UserRegister, UserLogin, UserUpdate
+from user.schemas.requests import UserRegister, UserLogin, UserUpdate, RefreshTokenRequest
 from user.schemas.responses import UserResponse, TokenResponse
 
 router = APIRouter(prefix="/user")
@@ -18,13 +17,13 @@ async def login(data: UserLogin, service: UserServiceDep):
 
 
 @router.post("/refresh-access-token", response_model=TokenResponse)
-async def refresh_access_token(refresh_token: str, service: UserServiceDep):
-    return await service.refresh_access_token(refresh_token)
+async def refresh_access_token(data: RefreshTokenRequest, service: UserServiceDep):
+    return await service.refresh_access_token(data.refresh_token)
 
 
 @router.post("/logout")
-async def logout(refresh_token: str, service: UserServiceDep):
-    return await service.logout(refresh_token)
+async def logout(data: RefreshTokenRequest, service: UserServiceDep):
+    return await service.logout(data.refresh_token)
 
 
 @router.get("/me", response_model=UserResponse)
